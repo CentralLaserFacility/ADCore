@@ -154,7 +154,7 @@
     </font>
     <horizontal_alignment>2</horizontal_alignment>
   </widget>
-  <widget type="group" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>composite #39</name>
     <x>156</x>
     <y>81</y>

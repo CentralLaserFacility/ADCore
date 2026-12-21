@@ -33,7 +33,7 @@
     <horizontal_alignment>1</horizontal_alignment>
     <border_alarm_sensitive>false</border_alarm_sensitive>
   </widget>
-  <widget type="xyplot" version="2.0.0">
+  <widget type="xyplot" version="3.0.0">
     <name>cartesian plot #10</name>
     <x>5</x>
     <y>80</y>
@@ -73,7 +73,12 @@
           <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
           </font>
         </scale_font>
+        <on_right>false</on_right>
         <visible>true</visible>
+        <color>
+          <color name="Text" red="0" green="0" blue="0">
+          </color>
+        </color>
       </y_axis>
     </y_axes>
     <traces>
@@ -148,9 +153,9 @@
     <name>message button #27</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(RTS)TSAcquire</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(RTS)TSAcquire</pv_name>
@@ -168,9 +173,9 @@
     <name>message button #30</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(RTS)TSAcquire</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(RTS)TSAcquire</pv_name>
@@ -294,9 +299,9 @@
     <name>message button #57</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(RTS)TSRead</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(RTS)TSRead</pv_name>
@@ -401,7 +406,7 @@
     <show_units>false</show_units>
     <border_alarm_sensitive>false</border_alarm_sensitive>
   </widget>
-  <widget type="group" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>composite #80</name>
     <x>190</x>
     <y>390</y>
@@ -436,17 +441,19 @@
     <name>related display #89</name>
     <actions>
       <action type="open_display">
+        <description>Time series plugin</description>
         <file>NDPluginTimeSeries.opi</file>
         <macros>
           <R>$(RTS)</R>
         </macros>
         <target>tab</target>
-        <description>Time series plugin</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
       <action type="open_display">
+        <description>FFT plugin</description>
         <file>NDFFT.opi</file>
         <target>tab</target>
-        <description>FFT plugin</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>

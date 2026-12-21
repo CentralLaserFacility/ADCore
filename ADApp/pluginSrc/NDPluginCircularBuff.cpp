@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <math.h>
 
+#include <epicsTime.h>
 #include <epicsMath.h>
 #include <iocsh.h>
 
@@ -190,6 +191,7 @@ void NDPluginCircularBuff::processCallbacks(NDArray *pArray)
             setStringParam(NDCircBuffStatus,
                 preCount ? "Buffer filling" : "Dropping frames");
           } else {
+            setIntegerParam(NDCircBuffSoftTrigger, 0);
             setIntegerParam(NDCircBuffTriggered, 0);
             setIntegerParam(NDCircBuffControl, 0);
             setStringParam(NDCircBuffStatus, "Acquisition Completed");
@@ -267,14 +269,17 @@ asynStatus NDPluginCircularBuff::writeInt32(asynUser *pasynUser, epicsInt32 valu
         // Set the parameter in the parameter library.
         status = (asynStatus) setIntegerParam(function, value);
 
-        // Set a soft trigger
-        setIntegerParam(NDCircBuffTriggered, 1);
+        // Writing 0 disarms the soft trigger; only a non-zero write fires it.
+        if (value) {
+            // Set a soft trigger
+            setIntegerParam(NDCircBuffTriggered, 1);
 
-        epicsInt32 flushOn;
-        getIntegerParam(NDCircBuffFlushOnSoftTrig, &flushOn);
+            epicsInt32 flushOn;
+            getIntegerParam(NDCircBuffFlushOnSoftTrig, &flushOn);
 
-        if (flushOn > 0){
-            flushPreBuffer();
+            if (flushOn > 0){
+                flushPreBuffer();
+            }
         }
 
     }  else if (function == NDCircBuffPreTrigger){
@@ -340,7 +345,7 @@ asynStatus NDPluginCircularBuff::writeOctet(asynUser *pasynUser, const char *val
       strcpy(triggerCalcInfix_, DEFAULT_TRIGGER_CALC);
       setStringParam(NDCircBuffTriggerCalc, DEFAULT_TRIGGER_CALC);
     } else {
-      strncpy(triggerCalcInfix_, value, sizeof(triggerCalcInfix_));
+      strncpy(triggerCalcInfix_, value, sizeof(triggerCalcInfix_)-1);
     }
     status = (asynStatus)postfix(triggerCalcInfix_, triggerCalcPostfix_, &postfixError);
     if (status) {

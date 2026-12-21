@@ -97,9 +97,9 @@
     <name>message button #24</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)ShutterControl</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)ShutterControl</pv_name>
@@ -117,9 +117,9 @@
     <name>message button #27</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)ShutterControl</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)ShutterControl</pv_name>
@@ -232,9 +232,10 @@
     <name>related display #51</name>
     <actions>
       <action type="open_display">
+        <description>EPICS shutter setup</description>
         <file>ADEpicsShutter.opi</file>
         <target>tab</target>
-        <description>EPICS shutter setup</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>

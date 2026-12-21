@@ -2037,12 +2037,13 @@
     <name>related display #389</name>
     <actions>
       <action type="open_display">
+        <description>Statistics full</description>
         <file>NDStats.opi</file>
         <macros>
           <R>$(R1)</R>
         </macros>
         <target>tab</target>
-        <description>Statistics full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -2313,12 +2314,13 @@
     <name>related display #438</name>
     <actions>
       <action type="open_display">
+        <description>Statistics full</description>
         <file>NDStats.opi</file>
         <macros>
           <R>$(R2)</R>
         </macros>
         <target>tab</target>
-        <description>Statistics full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -2335,12 +2337,13 @@
     <name>related display #441</name>
     <actions>
       <action type="open_display">
+        <description>Statistics full</description>
         <file>NDStats.opi</file>
         <macros>
           <R>$(R3)</R>
         </macros>
         <target>tab</target>
-        <description>Statistics full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -2357,12 +2360,13 @@
     <name>related display #444</name>
     <actions>
       <action type="open_display">
+        <description>Statistics full</description>
         <file>NDStats.opi</file>
         <macros>
           <R>$(R4)</R>
         </macros>
         <target>tab</target>
-        <description>Statistics full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -2379,12 +2383,13 @@
     <name>related display #447</name>
     <actions>
       <action type="open_display">
+        <description>Statistics full</description>
         <file>NDStats.opi</file>
         <macros>
           <R>$(R5)</R>
         </macros>
         <target>tab</target>
-        <description>Statistics full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -2397,7 +2402,7 @@
       </color>
     </background_color>
   </widget>
-  <widget type="group" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>composite #450</name>
     <x>10</x>
     <y>94</y>

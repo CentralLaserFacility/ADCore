@@ -39,6 +39,7 @@ asynStatus NDPluginStats::doComputeHistogramT(NDArray *pArray, NDStats_t *pStats
 
     pArray->getInfo(&arrayInfo);
     nElements = arrayInfo.nElements;
+    if (pStats->histMax <= pStats->histMin) pStats->histMax = pStats->histMin + 1;
     scale = (pStats->histSize - 1) / (pStats->histMax - pStats->histMin);
 
     pStats->histBelow = 0;
@@ -366,6 +367,7 @@ asynStatus NDPluginStats::doComputeProfilesT(NDArray *pArray, NDStats_t *pStats)
         pCentroid += pStats->profileSizeX;
         pCursor   += pStats->profileSizeX;
     }
+    computeProfileAxes(pArray);
 
     return(asynSuccess);
 }
@@ -412,6 +414,30 @@ asynStatus NDPluginStats::doComputeProfiles(NDArray *pArray, NDStats_t *pStats)
     return(status);
 }
 
+asynStatus NDPluginStats::computeProfileAxes(NDArray *pArray)
+{
+    double scaleX, scaleY;
+    size_t sizeX=0, sizeY=0, i;
+
+    getDoubleParam(NDPluginStatsProfileScaleX, &scaleX);
+    getDoubleParam(NDPluginStatsProfileScaleY, &scaleY);
+    if (pArray->ndims > 0)  sizeX = pArray->dims[0].size;
+    if (pArray->ndims == 1) sizeY = 1;
+    if (pArray->ndims > 1)  sizeY = pArray->dims[1].size;
+    double *profileAxisX = new double[sizeX];
+    double *profileAxisY = new double[sizeY];
+    for (i=0; i<sizeX; i++) {
+        profileAxisX[i] = (double)i * scaleX;
+    }
+    for (i=0; i<sizeY; i++) {
+        profileAxisY[i] = (double)i * scaleY;
+    }
+    doCallbacksFloat64Array(profileAxisX,  sizeX, NDPluginStatsProfileAxisX, 0);
+    doCallbacksFloat64Array(profileAxisY,  sizeY, NDPluginStatsProfileAxisY, 0);
+    delete[] profileAxisX;
+    delete[] profileAxisY;
+    return asynSuccess;
+}
 
 /** Callback function that is called by the NDArray driver with new NDArray data.
   * Does image statistics.
@@ -427,7 +453,15 @@ void NDPluginStats::processCallbacks(NDArray *pArray)
     size_t bgdPixels;
     int bgdWidth;
     int dim;
-    NDStats_t stats, *pStats=&stats, statsTemp, *pStatsTemp=&statsTemp;
+    // Value-initialise both stats structs.  NDStats_t is a POD with no
+    // constructor, and several fields (sigmaXY, skewX/Y, kurtosisX/Y,
+    // eccentricity, orientation) are assigned only inside the M00 > 0 block of
+    // doComputeCentroid.  A dark or below-threshold frame (M00 == 0), or
+    // ComputeCentroid disabled, leaves them unwritten while they are copied
+    // unconditionally into the broadcast time-series array and the _RBV
+    // parameters below.  Zero-init makes an unassigned field read as 0 instead
+    // of stack garbage.
+    NDStats_t stats={}, *pStats=&stats, statsTemp={}, *pStatsTemp=&statsTemp;
     double bgdCounts, avgBgd;
     NDArray *pBgdArray=NULL;
     int computeStatistics, computeCentroid, computeProfiles, computeHistogram;
@@ -469,7 +503,7 @@ void NDPluginStats::processCallbacks(NDArray *pArray)
         for (i=0; i<MAX_PROFILE_TYPES; i++) {
             pStats->profileY[i] = (double *)calloc(pStats->profileSizeY, sizeof(double));
         }
-    }
+   }
 
     if (computeHistogram) {
         pStats->histogram = (double *)calloc(pStats->histSize, sizeof(double));
@@ -718,8 +752,13 @@ asynStatus  NDPluginStats::writeFloat64(asynUser *pasynUser, epicsFloat64 value)
     status = setDoubleParam(function, value);
 
     if ((function == NDPluginStatsHistMin)  ||
-               (function == NDPluginStatsHistMax)) {
+        (function == NDPluginStatsHistMax)) {
         status = computeHistX();
+    } else if ((function == NDPluginStatsProfileScaleX)  ||
+               (function == NDPluginStatsProfileScaleY)) {
+        if (this->pArrays[0]) {
+            status = computeProfileAxes(this->pArrays[0]);
+        }
     } else {
         /* If this parameter belongs to a base class call its method */
         if (function < FIRST_NDPLUGIN_STATS_PARAM) status = NDPluginDriver::writeFloat64(pasynUser, value);
@@ -818,6 +857,10 @@ NDPluginStats::NDPluginStats(const char *portName, int queueSize, int blockingCa
     createParam(NDPluginStatsProfileCentroidYString,  asynParamFloat64Array,  &NDPluginStatsProfileCentroidY);
     createParam(NDPluginStatsProfileCursorXString,    asynParamFloat64Array,  &NDPluginStatsProfileCursorX);
     createParam(NDPluginStatsProfileCursorYString,    asynParamFloat64Array,  &NDPluginStatsProfileCursorY);
+    createParam(NDPluginStatsProfileAxisXString,      asynParamFloat64Array,  &NDPluginStatsProfileAxisX);
+    createParam(NDPluginStatsProfileAxisYString,      asynParamFloat64Array,  &NDPluginStatsProfileAxisY);
+    createParam(NDPluginStatsProfileScaleXString,     asynParamFloat64,       &NDPluginStatsProfileScaleX);
+    createParam(NDPluginStatsProfileScaleYString,     asynParamFloat64,       &NDPluginStatsProfileScaleY);
 
     /* Histogram */
     createParam(NDPluginStatsComputeHistogramString,  asynParamInt32,         &NDPluginStatsComputeHistogram);

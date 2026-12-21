@@ -128,6 +128,8 @@ NDPluginDriver::NDPluginDriver(const char *portName, int queueSize, int blocking
     createParam(NDPluginDriverDroppedArraysString,     asynParamInt32, &NDPluginDriverDroppedArrays);
     createParam(NDPluginDriverQueueSizeString,         asynParamInt32, &NDPluginDriverQueueSize);
     createParam(NDPluginDriverQueueFreeString,         asynParamInt32, &NDPluginDriverQueueFree);
+    createParam(NDPluginDriverClearQueueString,        asynParamInt32, &NDPluginDriverClearQueue);
+    createParam(NDPluginDriverClearQueueOnDisableString, asynParamInt32, &NDPluginDriverClearQueueOnDisable);
     createParam(NDPluginDriverMaxThreadsString,        asynParamInt32, &NDPluginDriverMaxThreads);
     createParam(NDPluginDriverNumThreadsString,        asynParamInt32, &NDPluginDriverNumThreads);
     createParam(NDPluginDriverSortModeString,          asynParamInt32, &NDPluginDriverSortMode);
@@ -155,6 +157,8 @@ NDPluginDriver::NDPluginDriver(const char *portName, int queueSize, int blocking
     setIntegerParam(NDPluginDriverDroppedOutputArrays, 0);
     setIntegerParam(NDPluginDriverQueueSize, queueSize);
     setIntegerParam(NDPluginDriverQueueFree, queueSize);
+    setIntegerParam(NDPluginDriverClearQueue, 0);
+    setIntegerParam(NDPluginDriverClearQueueOnDisable, 0);
     setIntegerParam(NDPluginDriverMaxThreads, maxThreads);
     setIntegerParam(NDPluginDriverNumThreads, 1);
     setIntegerParam(NDPluginDriverBlockingCallbacks, blockingCallbacks);
@@ -169,17 +173,33 @@ NDPluginDriver::NDPluginDriver(const char *portName, int queueSize, int blocking
     unlock();
 }
 
+// When the plugin subclass is destructible, this function will be called at IOC
+// shutdown.
+void NDPluginDriver::shutdownPortDriver() {
+    asynPrint(pasynUserSelf, ASYN_TRACE_FLOW, "%s shutting down\n", driverName);
+
+    // Most methods in NDPluginDriver expect to be called with the asynPortDriver mutex locked.
+    // Shutdown does not, the mutex should be unlocked before it is called.
+    // We lock the mutex because deleteCallbackThreads expects it to be held, but then
+    // unlocked it because the mutex is deleted in the asynPortDriver destructor and the
+    // mutex must be unlocked before deleting it.
+    this->lock();
+    deleteCallbackThreads();
+    this->unlock();
+
+    asynNDArrayDriver::shutdownPortDriver();
+}
+
 NDPluginDriver::~NDPluginDriver()
 {
-  // Most methods in NDPluginDriver expect to be called with the asynPortDriver mutex locked.
-  // The destructor does not, the mutex should be unlocked before calling the destructor.
-  // We lock the mutex because deleteCallbackThreads expects it to be held, but then
-  // unlocked it because the mutex is deleted in the asynPortDriver destructor and the
-  // mutex must be unlocked before deleting it.
-  delete throttler_;
-  this->lock();
-  deleteCallbackThreads();
-  this->unlock();
+    // If the driver subclass is not destructible, or asyn is old, or we are not
+    // in an IOC (e.g. unit tests), we need to call shutdown ourselves.
+    // On newer versions of asyn, we could check with needsShutdown() to see if
+    // shutdown has already been done, be we don't want to rely on that.
+    if (pToThreadMsgQ_)
+        shutdownPortDriver();
+
+    delete throttler_;
 }
 
 /** Method that is normally called at the beginning of the processCallbacks
@@ -714,6 +734,9 @@ asynStatus NDPluginDriver::writeInt32(asynUser *pasynUser, epicsInt32 value)
             status = setArrayInterrupt(0);
             this->lock();
             if (status != asynSuccess) goto done;
+            int clearQueueOnDisable;
+            getIntegerParam(NDPluginDriverClearQueueOnDisable, &clearQueueOnDisable);
+            if (clearQueueOnDisable) clearQueue();
             // Release the input NDArray
             if (pPrevInputArray_) {
                 pPrevInputArray_->release();
@@ -731,6 +754,10 @@ asynStatus NDPluginDriver::writeInt32(asynUser *pasynUser, epicsInt32 value)
                (function == NDPluginDriverNumThreads)) {
         if ((status = deleteCallbackThreads())) goto done;
         if ((status = createCallbackThreads())) goto done;
+
+    } else if ((function == NDPluginDriverClearQueue) && value) {
+        clearQueue();
+        setIntegerParam(addr, NDPluginDriverClearQueue, 0);
 
     } else if ((function == NDPluginDriverSortMode) &&
                (value == 1)) {
@@ -1010,8 +1037,41 @@ asynStatus NDPluginDriver::createCallbackThreads()
     return (asynStatus) status;
 }
 
+/** Releases all NDArrays waiting in the input queue without processing them.
+  * Arrays already being processed by a plugin thread are not affected.
+  * Must be called with the lock held. */
+void NDPluginDriver::clearQueue()
+{
+    ToThreadMessage_t msg;
+    int droppedArrays, queueSize;
+    int numCleared = 0;
+    static const char *functionName = "clearQueue";
+
+    if (!pToThreadMsgQ_) return;
+
+    while (pToThreadMsgQ_->tryReceive(&msg, sizeof(msg)) == sizeof(msg)) {
+        if (msg.messageType != ToThreadMessageData) {
+            // Put back the exit message from deleteCallbackThreads so a plugin thread still receives it
+            pToThreadMsgQ_->trySend(&msg, sizeof(msg));
+            break;
+        }
+        msg.pArray->pDriver->decrementQueuedArrayCount();
+        msg.pArray->release();
+        numCleared++;
+    }
+
+    getIntegerParam(NDPluginDriverDroppedArrays, &droppedArrays);
+    setIntegerParam(NDPluginDriverDroppedArrays, droppedArrays + numCleared);
+    getIntegerParam(NDPluginDriverQueueSize, &queueSize);
+    setIntegerParam(NDPluginDriverQueueFree, queueSize - pToThreadMsgQ_->pending());
+
+    asynPrint(pasynUserSelf, ASYN_TRACE_FLOW,
+        "%s::%s dropped %d arrays from input queue\n",
+        driverName, functionName, numCleared);
+}
+
 /** Deletes the plugin threads.
-  * This method is called from the destructor and whenever QueueSize or NumThreads is changed. */
+  * This method is called on shutdown and whenever QueueSize or NumThreads is changed. */
 asynStatus NDPluginDriver::deleteCallbackThreads()
 {
     ToThreadMessage_t toMsg = {ToThreadMessageExit, 0};

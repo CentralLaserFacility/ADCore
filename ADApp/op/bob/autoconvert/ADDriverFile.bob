@@ -11,7 +11,7 @@
   </background_color>
   <grid_visible>false</grid_visible>
   <grid_step_x>5</grid_step_x>
-  <widget type="group" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>composite #6</name>
     <x>127</x>
     <y>2</y>
@@ -19,7 +19,7 @@
     <height>21</height>
     <style>3</style>
     <transparent>true</transparent>
-    <widget type="group" version="2.0.0">
+    <widget type="group" version="3.0.0">
       <name>composite #9</name>
       <width>107</width>
       <height>21</height>
@@ -88,6 +88,7 @@
       <action type="open_display">
         <file>NDFile.opi</file>
         <target>tab</target>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>

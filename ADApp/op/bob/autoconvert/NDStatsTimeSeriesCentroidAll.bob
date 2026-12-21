@@ -41,7 +41,7 @@
     </foreground_color>
     <horizontal_alignment>1</horizontal_alignment>
   </widget>
-  <widget type="group" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>composite #12</name>
     <x>10</x>
     <y>40</y>
@@ -49,7 +49,7 @@
     <height>610</height>
     <style>3</style>
     <transparent>true</transparent>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #15</name>
       <width>350</width>
       <height>200</height>
@@ -87,7 +87,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -110,7 +115,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #22</name>
       <x>355</x>
       <width>350</width>
@@ -149,7 +154,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -172,7 +182,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #29</name>
       <x>710</x>
       <width>350</width>
@@ -211,7 +221,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -234,7 +249,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #36</name>
       <x>1065</x>
       <width>350</width>
@@ -273,7 +288,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -296,7 +316,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #43</name>
       <y>410</y>
       <width>350</width>
@@ -335,7 +355,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -358,7 +383,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #50</name>
       <x>355</x>
       <y>410</y>
@@ -398,7 +423,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -421,7 +451,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #57</name>
       <y>205</y>
       <width>350</width>
@@ -460,7 +490,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -483,7 +518,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #64</name>
       <x>355</x>
       <y>205</y>
@@ -523,7 +558,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -546,7 +586,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #71</name>
       <x>710</x>
       <y>205</y>
@@ -586,7 +626,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -609,7 +654,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #78</name>
       <x>1065</x>
       <y>205</y>
@@ -649,7 +694,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -672,7 +722,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #85</name>
       <x>710</x>
       <y>410</y>
@@ -712,7 +762,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -735,7 +790,7 @@
         </trace>
       </traces>
     </widget>
-    <widget type="xyplot" version="2.0.0">
+    <widget type="xyplot" version="3.0.0">
       <name>cartesian plot #92</name>
       <x>1065</x>
       <y>410</y>
@@ -775,7 +830,12 @@
             <font name="Default" family="Liberation Sans" style="REGULAR" size="14.0">
             </font>
           </scale_font>
+          <on_right>false</on_right>
           <visible>true</visible>
+          <color>
+            <color name="Text" red="0" green="0" blue="0">
+            </color>
+          </color>
         </y_axis>
       </y_axes>
       <traces>
@@ -799,7 +859,7 @@
       </traces>
     </widget>
   </widget>
-  <widget type="group" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>composite #99</name>
     <x>20</x>
     <y>655</y>
@@ -858,9 +918,9 @@
       <name>message button #112</name>
       <actions>
         <action type="write_pv">
+          <description>Write</description>
           <pv_name>$(P)$(R)TS:TSRead.PROC</pv_name>
           <value>1</value>
-          <description>Write</description>
         </action>
       </actions>
       <pv_name>$(P)$(R)TS:TSRead.PROC</pv_name>
@@ -921,9 +981,9 @@
       <name>message button #125</name>
       <actions>
         <action type="write_pv">
+          <description>Write</description>
           <pv_name>$(P)$(R)TS:TSAcquire</pv_name>
           <value>1</value>
-          <description>Write</description>
         </action>
       </actions>
       <pv_name>$(P)$(R)TS:TSAcquire</pv_name>
@@ -940,9 +1000,9 @@
       <name>message button #128</name>
       <actions>
         <action type="write_pv">
+          <description>Write</description>
           <pv_name>$(P)$(R)TS:TSAcquire</pv_name>
           <value>2</value>
-          <description>Write</description>
         </action>
       </actions>
       <pv_name>$(P)$(R)TS:TSAcquire</pv_name>
@@ -991,12 +1051,13 @@
       <name>related display #138</name>
       <actions>
         <action type="open_display">
+          <description>Time series control</description>
           <file>NDPluginTimeSeries.opi</file>
           <macros>
             <R>$(R)TS:</R>
           </macros>
           <target>tab</target>
-          <description>Time series control</description>
+          <inherit_parent_macros>true</inherit_parent_macros>
         </action>
       </actions>
       <text>More</text>

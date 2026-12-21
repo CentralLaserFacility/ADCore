@@ -37,7 +37,7 @@ asynStatus NDFileMagick::openFile(const char *fileName, NDFileOpenMode_t openMod
     /* We don't support opening an existing file for appending yet */
     if (openMode & NDFileModeAppend) return(asynError);
 
-    strncpy(this->fileName, fileName, sizeof(this->fileName));
+    strncpy(this->fileName, fileName, sizeof(this->fileName)-1);
     this->colorMode = NDColorModeMono;
 
     /* We do some special treatment based on colorMode */
@@ -206,6 +206,7 @@ NDFileMagick::NDFileMagick(const char *portName, int queueSize, int blockingCall
 
     /* Set the plugin type string */
     setStringParam(NDPluginDriverPluginType, "NDFileMagick");
+    setStringParam(ADSDKVersion, MagickLibVersionText);
     this->supportsMultipleArrays = 0;
 
     createParam(NDFileMagickQualityString,       asynParamInt32, &NDFileMagickQuality);

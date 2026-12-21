@@ -1,5 +1,10 @@
 name: ADCore
 
+# Cancel in-progress runs of this workflow when a new run is triggered on the same pull request or branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 # Trigger on pushes and PRs to any branch
 on:
   push:
@@ -7,6 +12,9 @@ on:
       - '**/*.md'
       - '**/*.txt'
   pull_request:
+
+permissions:
+  contents: read
 
 env:
   SETUP_PATH: .ci-local:.ci
@@ -20,6 +28,10 @@ jobs:
       BCFG: ${{ matrix.configuration }}
       BASE: ${{ matrix.base }}
       SET: ${{ matrix.deps }}
+      EXTRA: ${{ matrix.extra }}
+      # GCC 15 defaults to C23, which breaks K&R-style declarations in Base 3.15 (flex)
+      # and ADSupport (szip). USR_CFLAGS is written to Base's CONFIG_SITE, so it applies to all deps.
+      USR_CFLAGS: ${{ startsWith(matrix.os, 'ubuntu') && '-std=gnu17' || '' }}
 
     strategy:
       fail-fast: false
@@ -31,6 +43,8 @@ jobs:
             configuration: default
             base: "7.0"
             deps: os
+            extra: "CMD_CFLAGS='-fvisibility=hidden'
+                    CMD_CXXFLAGS='-fvisibility=hidden -fvisibility-inlines-hidden'"
             test: true
 
           - os: ubuntu-latest
@@ -40,13 +54,25 @@ jobs:
             deps: os
             test: true
 
+          # Use linux/adsupport/shared case for coverage check
+          - os: ubuntu-latest
+            cmp: gcc
+            configuration: default
+            base: "7.0"
+            deps: adsupport
+            extra: "CMD_CFLAGS='--coverage'
+                    CMD_CXXFLAGS='--coverage'
+                    CMD_LDFLAGS='--coverage'"
+            test: true
+            coverage: true
+
           - os: ubuntu-latest
             cmp: gcc
             configuration: static
             base: "7.0"
             deps: adsupport
 
-          - os: ubuntu-20.04
+          - os: ubuntu-22.04
             cmp: gcc
             configuration: default
             base: "7.0"
@@ -64,29 +90,55 @@ jobs:
             base: "3.15"
             deps: os
 
-#          - os: windows-2019
-#            cmp: vs2019
-#            configuration: default
-#            base: "7.0"
-#            deps: adsupport
+          - name: Win2022 Base7.0 DLL
+            os: windows-2022
+            cmp: vs2022
+            configuration: default
+            base: "7.0"
+            deps: adsupport
 
-          - os: windows-2019
-            cmp: vs2019
+          - name: Win2022 Base7.0 static
+            os: windows-2022
+            cmp: vs2022
             configuration: static
             base: "7.0"
             deps: adsupport
+
+          - name: Win2025 Base7.0 DLL
+            os: windows-2025
+            cmp: vs2026
+            configuration: default
+            base: "7.0"
+            deps: adsupport
+
+          - name: Win2025 Base7.0 static
+            os: windows-2025
+            cmp: vs2026
+            configuration: static
+            base: "7.0"
+            deps: adsupport
+
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         submodules: true
+        persist-credentials: false
 
-    - name: "Install Linux OS Deps"
+    - name: Install TIRPC Headers
+      if: runner.os == 'Linux'
+      run: sudo apt-get install -y libtirpc-dev
+
+    - name: Install boost packages for unit tests
+      if: ${{ runner.os == 'Linux' }}
+      run: sudo apt-get install -y libboost-test-dev libboost-system-dev
+
+    - name: Install Linux OS Deps
       if: ${{ matrix.deps == 'os' && runner.os == 'Linux' }}
       run: |
         sudo apt-get update
         sudo apt-get -y install \
           libgraphicsmagick++-dev libhdf5-dev libjpeg-dev libnetcdf-dev libtiff-dev libxml2-dev libz-dev \
-          libblosc-dev libnexus-dev libnetcdf-dev libusb-1.0-0-dev libboost-test-dev libboost-system-dev
+          libblosc-dev libnexus-dev libnetcdf-dev libusb-1.0-0-dev
 
         cat <<EOF > configure/CONFIG_SITE.linux-x86_64.Common
         WITH_PVA=YES
@@ -131,13 +183,14 @@ jobs:
     - name: Prepare and compile EPICS dependencies
       run: python .ci/cue.py prepare
 
-    - name: "Configure ADSupport Deps"
+    - name: Configure ADSupport Deps
       if: ${{ matrix.deps == 'adsupport' }}
       shell: bash
       run: |
-        cat <<EOF >> configure/CONFIG_SITE.local
+        cat <<EOF >> configure/CONFIG_SITE
         WITH_PVA=YES
-        WITH_BOOST=NO
+        WITH_BOOST=${{ (runner.os == 'Linux' && matrix.test) && 'YES' || 'NO' }}
+        BOOST_EXTERNAL=YES
         WITH_HDF5=YES
         HDF5_EXTERNAL=NO
         XML2_EXTERNAL=NO
@@ -157,6 +210,8 @@ jobs:
         BLOSC_EXTERNAL=NO
         WITH_BITSHUFFLE=YES
         BITSHUFFLE_EXTERNAL=NO
+        HDF5_STATIC_BUILD=\$(STATIC_BUILD)
+        WITH_JSON=YES
         EOF
 
     - name: Build main module
@@ -166,3 +221,19 @@ jobs:
       if: ${{ matrix.test }}
       shell: bash
       run: ./bin/*/plugin-test
+
+    - name: Generate coverage report
+      if: ${{ matrix.coverage }}
+      run: |
+        sudo apt-get -y install lcov
+        lcov --no-external --capture \
+             --directory ADApp/ADSrc/ \
+             --directory ADApp/pluginSrc/ \
+             --output-file ci/coverage.info
+
+    - name: Upload to Coveralls
+      if: ${{ matrix.coverage }}
+      uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
+      with:
+        file: ci/coverage.info
+        format: lcov

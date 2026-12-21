@@ -11,6 +11,11 @@ ifeq (vxWorks,$(findstring vxWorks, $(T_A)))
 CODE_CXXFLAGS=
 endif
 
+ifneq ($(SHARED_LIBRARIES), YES)
+   USR_CFLAGS_WIN32 += -DLIBXML_STATIC
+   USR_CXXFLAGS_WIN32 += -DLIBXML_STATIC
+endif
+
 # The following flag is need to compile/link NDArray.cpp on Solaris
 ifeq ($(GNU),NO)
   NDArray_CXXFLAGS_solaris += -features=tmplrefstatic
@@ -26,7 +31,7 @@ INC += ADCoreVersion.h
 INC += NDAttribute.h
 INC += NDAttributeList.h
 INC += NDArray.h
-INC += Codec.h
+INC += NDCodec.h
 INC += PVAttribute.h
 INC += paramAttribute.h
 INC += functAttribute.h
@@ -39,6 +44,7 @@ LIB_SRCS += NDAttribute.cpp
 LIB_SRCS += NDAttributeList.cpp
 LIB_SRCS += NDArrayPool.cpp
 LIB_SRCS += NDArray.cpp
+LIB_SRCS += NDCodec.cpp
 LIB_SRCS += asynNDArrayDriver.cpp
 LIB_SRCS += ADDriver.cpp
 LIB_SRCS += paramAttribute.cpp

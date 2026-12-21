@@ -895,12 +895,13 @@
     <name>related display #212</name>
     <actions>
       <action type="open_display">
+        <description>ROI #4 full</description>
         <file>NDROI.opi</file>
         <macros>
           <R>$(R4)</R>
         </macros>
         <target>tab</target>
-        <description>ROI #4 full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -987,12 +988,13 @@
     <name>related display #229</name>
     <actions>
       <action type="open_display">
+        <description>ROI #3 full</description>
         <file>NDROI.opi</file>
         <macros>
           <R>$(R3)</R>
         </macros>
         <target>tab</target>
-        <description>ROI #3 full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -1080,12 +1082,13 @@
     <name>related display #246</name>
     <actions>
       <action type="open_display">
+        <description>ROI #2 full</description>
         <file>NDROI.opi</file>
         <macros>
           <R>$(R2)</R>
         </macros>
         <target>tab</target>
-        <description>ROI #2 full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -1173,12 +1176,13 @@
     <name>related display #263</name>
     <actions>
       <action type="open_display">
+        <description>ROI #1 full</description>
         <file>NDROI.opi</file>
         <macros>
           <R>$(R1)</R>
         </macros>
         <target>tab</target>
-        <description>ROI #1 full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>

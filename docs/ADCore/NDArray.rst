@@ -177,6 +177,11 @@ demonstates how to write such functions. The `functAttribute class
 documentation <../areaDetectorDoxygenHTML/classfunct_attribute.html>`__
 describes this class in detail.
 
+constAttribute
+--------------
+
+This type of attribute obtains its value directly from the "source" value in the XML file.
+
 asynNDArrayDriver
 -----------------
 
@@ -318,13 +323,6 @@ loading ADBase.template.
     - SERIAL_NUMBER 
     - $(P)$(R)SerialNumber_RBV 
     - stringin 
-  * - ADFirmwareVersion 
-    - asynOctet 
-    - r/o 
-    - Detector firmware version 
-    - FIRMWARE_VERSION 
-    - $(P)$(R)FirmwareVersion_RBV 
-    - stringin 
   * - ADSDKVersion 
     - asynOctet 
     - r/o 
@@ -414,6 +412,41 @@ loading ADBase.template.
   * -
     -
     -
+    - **Unique ID and time stamps of the array**
+  * - NDUniqueId
+    - asynInt32
+    - r/o
+    - Unique ID number of array assigned by the EPICS driver.
+    - UNIQUE_ID
+    - $(P)$(R)UniqueId_RBV
+    - longin
+  * - NDTimeStamp
+    - asynFloat64
+    - r/o
+    - Time stamp of array.
+    - TIME_STAMP
+    - $(P)$(R)TimeStamp_RBV
+    - ai
+  * - NDEpicsTSSec
+    - asynInt32
+    - r/o
+    - Seconds past epoch time stamp of array assigned by the EPICS driver. It
+      is based on the EPICS epoch.
+    - EPICS_TS_SEC
+    - $(P)$(R)EpicsTSSec_RBV
+    - longin
+  * - NDEpicsTSNsec
+    - asynInt32
+    - r/o
+    - Nanoseconds time stamp fraction of the EPICS time stamp. It should be
+      composed with $(P)$(R)EpicsTSSec_RBV to get the final time stamp with
+      nanosecond resolution.
+    - EPICS_TS_NSEC
+    - $(P)$(R)EpicsTSNsec_RBV
+    - longin
+  * -
+    -
+    -
     - **Actual dimensions of array data**
   * - NDNDimensions
     - asynInt32
@@ -432,13 +465,14 @@ loading ADBase.template.
   * - N.A.
     - N.A
     - r/o
-    - Size of each array dimension, extracted from the $(P)$(R)Dimensions and $(P)$(R)Dimensions_RBV
+    - Size of each array dimension K in [0..9], extracted from the $(P)$(R)Dimensions and $(P)$(R)Dimensions_RBV
       waveform records. Note that these are both longin record, i.e. readonly values using
       subarray records. In the future longout records may be added to write to the individual
       values in $(P)$(R)Dimensions.
     - N.A.
-    - $(P)$(R)ArraySize[N] N=0-9
-      , (P)$(R)ArraySize[N]_RBV
+    - $(P)$(R)ArraySize<K>, $(P)$(R)ArraySize<K>_RBV
+
+      E.g. $(P)$(R)ArraySize0_RBV
     - longin, longin
   * - NDArraySizeX
     - asynInt32
@@ -481,7 +515,7 @@ loading ADBase.template.
     - Compressed size of the array data in bytes. Only meaningful if NDCodec is not empty
       string.
     - COMPRESSED_SIZE
-    - $(P)$(R)Compressed_RBV
+    - $(P)$(R)CompressedSize_RBV
     - longin
   * -
     -
@@ -531,6 +565,9 @@ loading ADBase.template.
     - The name of an XML file defining the NDAttributes to be added to each NDArray by
       this driver or plugin. The format of the XML file is described in the documentation
       for `asynNDArrayDriver::readNDAttributesFile() <../areaDetectorDoxygenHTML/classasyn_n_d_array_driver.html>`__ 
+      It is also possible for this parameter to directly contain the XML content, rather than the name of the
+      file with the XML content.  
+      The software interprets the content as XML rather than a file name if it contains the string "\<Attributes\>".
     - ND_ATTRIBUTES_FILE
     - $(P)$(R)NDAttributesFile
     - waveform
@@ -556,7 +593,7 @@ loading ADBase.template.
   * -
     -
     -
-    - **Array pool status**
+    - **Array pool control and status**
   * - NDPoolMaxMemory
     - asynFloat64
     - r/o
@@ -567,8 +604,7 @@ loading ADBase.template.
   * - NDPoolUsedMemory
     - asynFloat64
     - r/o
-    - The number of NDArrayPool memory bytes currently allocated. The SCAN rate of this
-      record controls the scanning of all of the dynamic NDArrayPool status records.
+    - The number of NDArrayPool memory bytes currently allocated.
     - POOL_USED_MEMORY
     - $(P)$(R)PoolUsedMem
     - ai
@@ -594,6 +630,40 @@ loading ADBase.template.
     - N.A.
     - $(P)$(R)PoolUsedBuffers
     - calc
+  * - NDPoolPollStats
+    - asynInt32
+    - r/o
+    - Processing this record reads the NDArrayPool statistics records described above.
+      This record is typically periodically scanned to update the statistics on the OPI display.
+    - POOL_POLL_STATS
+    - $(P)$(R)PoolPollStats
+    - bo
+  * - NDPoolNumPreAllocBuffers
+    - asynInt32
+    - r/w
+    - The number of buffers to pre-allocate in the NDArrayPool when the PreAllocBuffers
+      record is processed.
+      Pre-allocation reduces the system overhead when allocating NDArrays, and is useful
+      for preventing the driver from dropping frames on fast detectors and large queue sizes
+      during an initial acquisition.
+      This total memory pre-allocated will be limited by PoolMaxMem.  
+      The value of this record must be set with caution, because too large a value could
+      use all memory on the system, resulting serious performance degradation.
+    - POOL_NUM_PRE_ALLOC_BUFFERS
+    - $(P)$(R)NumPreAllocBuffers, $(P)$(R)NumPreAllocBuffers_RBV
+    - longout, longin
+  * - NDPoolPreAllocBuffers
+    - asynInt32
+    - r/w
+    - Processing this record pre-allocates NumPreAllocBuffers NDArrays in the NDArrayPool.
+      The allocation processing can require some time to execute.
+      The NDArrayPool statistics records described above are updated as each NDArray is
+      allocated, which provides feedback on OPI displays for the progress of the operation.
+      This is a busy record, so clients can use ca_put_callback to determine when the
+      operation is complete.
+    - POOL_PRE_ALLOC_BUFFERS
+    - $(P)$(R)PreAllocBuffers
+    - busy
   * - NDPoolEmptyFreeList
     - asynInt32
     - r/w
@@ -739,7 +809,7 @@ loading ADBase.template.
     - File write status. Gives status information on last file open or file write operation.
       Values are WriteOK (0) and WriteError (1).
     - WRITE_STATUS
-    - $(P)$(R)FileWriteStatus
+    - $(P)$(R)WriteStatus
     - mbbi
   * - NDFileWriteMessage
     - asynOctet
@@ -747,7 +817,7 @@ loading ADBase.template.
     - File write error message. An error message string if the previous file open or file
       write operation resulted in an error.
     - WRITE_MESSAGE
-    - $(P)$(R)FileWriteMessage
+    - $(P)$(R)WriteMessage
     - waveform
   * - NDFileCapture
     - asynInt32
@@ -770,6 +840,13 @@ loading ADBase.template.
     - NUM_CAPTURED
     - $(P)$(R)NumCaptured_RBV
     - longin
+  * - NDFileFreeCapture
+    - asynInt32
+    - r/w
+    - Release all of the NDArrays in the capture buffer to the free pool.
+    - FREE_CAPTURE
+    - $(P)$(R)FreeCapture
+    - bo
   * - NDFileDeleteDriverFile
     - asynInt32
     - r/w

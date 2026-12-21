@@ -4089,12 +4089,13 @@
     <name>related display #883</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O1)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>
@@ -4111,12 +4112,13 @@
     <name>related display #886</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O2)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>
@@ -4133,12 +4135,13 @@
     <name>related display #889</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O3)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>
@@ -4155,12 +4158,13 @@
     <name>related display #892</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O4)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>
@@ -4177,12 +4181,13 @@
     <name>related display #895</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O5)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>
@@ -4199,12 +4204,13 @@
     <name>related display #898</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O6)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>
@@ -4221,12 +4227,13 @@
     <name>related display #901</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O7)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>
@@ -4243,12 +4250,13 @@
     <name>related display #904</name>
     <actions>
       <action type="open_display">
+        <description>Full Overlay</description>
         <file>NDOverlayN.opi</file>
         <macros>
           <R>$(O8)</R>
         </macros>
         <target>tab</target>
-        <description>Full Overlay</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>More</text>

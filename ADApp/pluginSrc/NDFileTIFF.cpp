@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <string>
 
 #include <iocsh.h>
 
@@ -296,15 +297,19 @@ asynStatus NDFileTIFF::openFile(const char *fileName, NDFileOpenMode_t openMode,
 
         switch (attrDataType) {
             case NDAttrInt8:
-            case NDAttrUInt8:
             case NDAttrInt16:
-            case NDAttrUInt16:
             case NDAttrInt32:
-            case NDAttrUInt32:
-            case NDAttrInt64:
-            case NDAttrUInt64: {
-                pAttribute->getValue(attrDataType, &value.i64);
+            case NDAttrInt64: {
+                pAttribute->getValue(NDAttrInt64, &value.i64);
                 epicsSnprintf(tagString, sizeof(tagString)-1, "%s:%lld", attributeName, value.i64);
+                break;
+            }
+            case NDAttrUInt8:
+            case NDAttrUInt16:
+            case NDAttrUInt32:
+            case NDAttrUInt64: {
+                pAttribute->getValue(NDAttrUInt64, &value.ui64);
+                epicsSnprintf(tagString, sizeof(tagString)-1, "%s:%llu", attributeName, value.ui64);
                 break;
             }
             case NDAttrFloat32: {
@@ -615,6 +620,12 @@ NDFileTIFF::NDFileTIFF(const char *portName, int queueSize, int blockingCallback
 
     /* Set the plugin type string */
     setStringParam(NDPluginDriverPluginType, "NDFileTIFF");
+
+    // TIFFGetVersion() returns e.g. "LIBTIFF, Version 4.0.6\nCopyright ..."
+    std::string tiffVersion(TIFFGetVersion());
+    size_t start = tiffVersion.find("Version ");
+    start = (start == std::string::npos) ? 0 : start + strlen("Version ");
+    setStringParam(ADSDKVersion, tiffVersion.substr(start, tiffVersion.find('\n', start) - start).c_str());
     this->supportsMultipleArrays = 0;
 
     this->pAttributeId = NULL;

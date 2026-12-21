@@ -736,9 +736,9 @@
     <name>message button #154</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)ArrayCounter</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)ArrayCounter</pv_name>
@@ -755,9 +755,9 @@
     <name>message button #157</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)DroppedArrays</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)DroppedArrays</pv_name>
@@ -870,17 +870,19 @@
     <name>related display #181</name>
     <actions>
       <action type="open_display">
+        <description>NDPluginBase Full</description>
         <file>NDPluginBaseFull.opi</file>
         <target>tab</target>
-        <description>NDPluginBase Full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
       <action type="open_display">
+        <description>asynRecord</description>
         <file>asynRecord.opi</file>
         <macros>
           <R>$(R)AsynIO</R>
         </macros>
         <target>tab</target>
-        <description>asynRecord</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -953,9 +955,9 @@
     <name>message button #198</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)ProcessPlugin</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)ProcessPlugin</pv_name>

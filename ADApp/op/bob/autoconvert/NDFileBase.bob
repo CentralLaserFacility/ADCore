@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--Saved on 2023-09-03 13:08:53 by epics-->
 <display version="2.0.0">
   <name>NDFileBase</name>
   <x>839</x>
@@ -536,9 +535,9 @@
     <name>message button #115</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)WriteFile</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)WriteFile</pv_name>
@@ -568,9 +567,9 @@
     <name>message button #121</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)ReadFile</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)ReadFile</pv_name>
@@ -588,9 +587,9 @@
     <name>message button #124</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)Capture</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)Capture</pv_name>
@@ -620,9 +619,9 @@
     <name>message button #130</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)Capture</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)Capture</pv_name>
@@ -938,6 +937,7 @@
       <action type="open_display">
         <file>createDirectoryHelp.opi</file>
         <target>tab</target>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>Help</text>
@@ -950,7 +950,7 @@
       </color>
     </background_color>
   </widget>
-  <widget type="group" version="2.0.0">
+  <widget type="group" version="3.0.0">
     <name>composite #197</name>
     <x>327</x>
     <y>353</y>
@@ -1008,9 +1008,9 @@
     <name>message button #210</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)FreeCapture</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)FreeCapture</pv_name>

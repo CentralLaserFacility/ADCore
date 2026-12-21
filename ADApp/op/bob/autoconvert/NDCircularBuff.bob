@@ -767,9 +767,9 @@
     <name>message button #160</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)ArrayCounter</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)ArrayCounter</pv_name>
@@ -786,9 +786,9 @@
     <name>message button #163</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)DroppedArrays</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)DroppedArrays</pv_name>
@@ -901,17 +901,19 @@
     <name>related display #187</name>
     <actions>
       <action type="open_display">
+        <description>NDPluginBase Full</description>
         <file>NDPluginBaseFull.opi</file>
         <target>tab</target>
-        <description>NDPluginBase Full</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
       <action type="open_display">
+        <description>asynRecord</description>
         <file>asynRecord.opi</file>
         <macros>
           <R>$(R)AsynIO</R>
         </macros>
         <target>tab</target>
-        <description>asynRecord</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text></text>
@@ -984,9 +986,9 @@
     <name>message button #204</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)ProcessPlugin</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)ProcessPlugin</pv_name>
@@ -1549,9 +1551,10 @@
     <name>related display #318</name>
     <actions>
       <action type="open_display">
+        <description>Help</description>
         <file>NDCircularBuffHelp.opi</file>
         <target>tab</target>
-        <description>Help</description>
+        <inherit_parent_macros>true</inherit_parent_macros>
       </action>
     </actions>
     <text>Help</text>
@@ -1638,9 +1641,9 @@
     <name>message button #335</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)Capture</pv_name>
         <value>0</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)Capture</pv_name>
@@ -1658,9 +1661,9 @@
     <name>message button #338</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)Capture</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)Capture</pv_name>
@@ -1678,9 +1681,9 @@
     <name>message button #341</name>
     <actions>
       <action type="write_pv">
+        <description>Write</description>
         <pv_name>$(P)$(R)Trigger</pv_name>
         <value>1</value>
-        <description>Write</description>
       </action>
     </actions>
     <pv_name>$(P)$(R)Trigger</pv_name>
